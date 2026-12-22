@@ -1,0 +1,17 @@
+# cassandra folders
+rm -Rf /apps/opt/cassandra/*
+mkdir -p /apps/opt/cassandra/software
+mkdir -p /apps/opt/cassandra/data/saved_caches
+mkdir -p /apps/opt/cassandra/data/hints
+mkdir -p /apps/opt/cassandra/data/commitlog
+mkdir -p /apps/opt/cassandra/data/data
+mkdir -p /apps/opt/cassandra/data/cdc_raw
+mkdir -p /apps/opt/cassandra/conf/triggers
+mkdir -p /apps/opt/cassandra/logs
+# cassandra software
+cp /tmp/apache-cassandra-5.0.9-bin.tar.gz /apps/opt/cassandra/software/apache-cassandra-5.0.9-bin.tar.gz
+tar -xzf /apps/opt/cassandra/software/apache-cassandra-5.0.9-bin.tar.gz -C /apps/opt/cassandra
+rm -f /apps/opt/cassandra/cassandra
+ln -s /apps/opt/cassandra/apache-cassandra-5.0.9 /apps/opt/cassandra/cassandra
+cp -R /apps/opt/cassandra/cassandra/conf/* /apps/opt/cassandra/conf
+chmod -R o-rwx /apps/opt/cassandra/conf/*

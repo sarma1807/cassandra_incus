@@ -1,0 +1,12 @@
+# .bash_profile
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+  . ~/.bashrc
+fi
+export PATH=${PATH}:${HOME}/.local/bin:${HOME}/bin
+export CASSANDRA_HOME=/apps/opt/cassandra/cassandra
+export CASSANDRA_CONF=${CASSANDRA_HOME}/conf
+export CASSANDRA_LOG_DIR=${CASSANDRA_HOME}/logs
+export CASSANDRA_HEAPDUMP_DIR=${CASSANDRA_HOME}/logs
+export PATH=${PATH}:${CASSANDRA_HOME}/bin:
+alias n='nodetool status'

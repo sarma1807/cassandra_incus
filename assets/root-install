@@ -1,0 +1,16 @@
+# bashrc
+cat /tmp/bashrc >> /etc/bashrc
+# install packages
+dnf install ncurses.x86_64                  --assumeyes
+dnf install which.x86_64                    --assumeyes
+dnf install java-21-openjdk-headless.x86_64 --assumeyes
+dnf install python-unversioned-command      --assumeyes
+dnf install python3-pip.noarch              --assumeyes
+dnf install git-core.x86_64                 --assumeyes
+dnf install wget.x86_64                     --assumeyes
+dnf install tar.x86_64                      --assumeyes
+# cass user
+groupadd --gid 1111 cassgrp
+useradd --uid 1111 --create-home --home-dir /apps/opt/cassandra --shell /bin/bash --gid cassgrp --password oracle cassandra
+chown -R cassandra:cassgrp /apps/opt/cassandra
+chmod 755 /apps/opt/cassandra
