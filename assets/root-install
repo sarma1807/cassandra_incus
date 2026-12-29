@@ -15,3 +15,4 @@ useradd --uid 1111 --create-home --home-dir /apps/opt/cassandra --shell /bin/bas
 echo 'cassandra:oracle' | chpasswd
 chown -R cassandra:cassgrp /apps/opt/cassandra
 chmod 755 /apps/opt/cassandra
+cat /tmp/cass-bash_profile /apps/opt/cassandra/.bash_profile
