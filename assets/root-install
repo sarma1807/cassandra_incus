@@ -3,7 +3,7 @@ cat /tmp/bashrc >> /etc/bashrc
 # install packages
 dnf install ncurses.x86_64                  --assumeyes
 dnf install which.x86_64                    --assumeyes
-dnf install java-21-openjdk-headless.x86_64 --assumeyes
+dnf install java-<JAVA_VERSION>-openjdk-headless.x86_64 --assumeyes
 dnf install python-unversioned-command      --assumeyes
 dnf install python3-pip.noarch              --assumeyes
 dnf install git-core.x86_64                 --assumeyes
