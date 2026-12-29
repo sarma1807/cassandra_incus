@@ -11,6 +11,7 @@ dnf install wget.x86_64                                 --assumeyes
 dnf install tar.x86_64                                  --assumeyes
 # cass user
 groupadd --gid 1111 cassgrp
-useradd --uid 1111 --create-home --home-dir /apps/opt/cassandra --shell /bin/bash --gid cassgrp --password oracle cassandra
+useradd --uid 1111 --create-home --home-dir /apps/opt/cassandra --shell /bin/bash --gid cassgrp cassandra
+echo 'cassandra:oracle' | chpasswd
 chown -R cassandra:cassgrp /apps/opt/cassandra
 chmod 755 /apps/opt/cassandra
